@@ -1,11 +1,9 @@
 name: Draft Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        required: true
-        type: string
+  push:
+    tags:
+      - 'v*'
 
 jobs:
   release:
@@ -25,5 +23,5 @@ jobs:
       - name: Build with Gradle Wrapper
         run: ./gradlew build
       - name: Create Draft
-        run: gh release create --draft --generate-notes ${{ inputs.version }} build/libs/*.jar
+        run: gh release create --draft --generate-notes build/libs/*.jar
 

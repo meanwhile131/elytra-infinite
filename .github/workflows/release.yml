@@ -23,5 +23,5 @@ jobs:
       - name: Build with Gradle Wrapper
         run: ./gradlew build
       - name: Create Draft
-        run: gh release create --draft --generate-notes build/libs/*.jar
+        run: gh release create ${{ github.ref_name }} --draft --generate-notes build/libs/*.jar
 
